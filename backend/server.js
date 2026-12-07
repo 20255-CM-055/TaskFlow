@@ -12,21 +12,31 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error("Database connection error:", error.message);
+        res.status(500).json({
+            message: "Database connection failed"
+        });
+    }
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/tasks", taskRoutes);
 
 app.get("/", (req, res) => {
-    res.send("Task Mgt API is running");
+    res.json({ message: "Task Management API is running" });
 });
 
-const PORT = process.env.PORT || 5000;
+module.exports = app;
 
-const startServer = async () => {
-    await connectDB();
+if (require.main === module) {
+    const PORT = process.env.PORT || 5000;
 
     app.listen(PORT, () => {
         console.log(`Server is running on port ${PORT}`);
     });
-};
-
-startServer();
+}
