@@ -17,6 +17,19 @@ TaskFlow is a full-stack task management application built using React.js, Node.
 - JWT-based authentication
 - Protected API routes
 
+  ## 📧 Email Verification & OTP Authentication
+
+TaskFlow uses email-based OTP verification to provide an additional layer of account security.
+
+- Users must register with a valid email address that they can access.
+- During registration, an OTP is sent to the registered email address for verification.
+- Users must enter the received OTP to complete the email verification process.
+- The registered email address is also used for the forgot password and password reset process.
+- When users request a password reset, an OTP is sent to their registered email address.
+- Users must enter the valid OTP to proceed with resetting their password.
+
+**Note:** Please use an active email address that you have access to. You need to be able to receive and enter OTPs to complete email verification and password recovery.
+
 ### Task Management
 - Create, view, update, and delete tasks
 - Task status management
