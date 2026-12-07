@@ -17,7 +17,7 @@ TaskFlow is a full-stack task management application built using React.js, Node.
 - JWT-based authentication
 - Protected API routes
 
-  ## 📧 Email Verification & OTP Authentication
+## 📧 Email Verification & OTP Authentication
 
 TaskFlow uses email-based OTP verification to provide an additional layer of account security.
 
